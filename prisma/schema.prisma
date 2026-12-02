@@ -11,3 +11,32 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+// npx prisma generate
+// .env.example másolása átnevezése .env-re -> utána benne átírni a szükséegs adatokat
+// npx prisma db push
+// npx nest generate resource cakes 
+
+enum CakeType {
+  chocolate
+  strawberry
+  drummer
+}
+
+model Cake {
+  id    Int      @id @default(autoincrement())
+  name  String
+  price Int
+  meret Int
+  fajta CakeType
+  lactoseFree Boolean @default(false)
+}
+
+
+model IceCream{
+  id Int @id @default(autoincrement())
+  nev String
+  meret Int
+  ar Int
+  gyumolcstartalom Decimal
+}
